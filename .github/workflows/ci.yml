@@ -1,0 +1,34 @@
+# CI for the Ruby self-heal test repository.
+# Goes in .github/workflows/ci.yml. The workflow name must stay "CI": the
+# Self-heal workflow listens for it. It runs on every push to every branch,
+# so the agent's fix branches are checked the same way.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install dependencies
+        run: bundle install
+      - name: Lint
+        run: bundle exec rake lint
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install dependencies
+        run: bundle install
+      - name: Run tests
+        run: bundle exec rake test
