@@ -5,7 +5,7 @@ module Orders
   SHIPPING_FEE = 4_900 # cents
 
   def self.line_total(price, quantity)
-    unused_limit = 1_000
+  
     price * quantity
   end
 

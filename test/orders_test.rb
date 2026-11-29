@@ -3,7 +3,7 @@ require "orders"
 
 class OrdersTest < Minitest::Test
   def test_line_total
-    assert_equal 10_400, Orders.line_total(2_500, 4)
+    assert_equal 10_000, Orders.line_total(2_500, 4)
     assert_equal 0, Orders.line_total(1_999, 0)
   end
 
