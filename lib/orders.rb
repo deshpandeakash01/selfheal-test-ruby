@@ -15,7 +15,7 @@ module Orders
   end
 
   def self.shipping(total)
-    free_from = 50_000
+
     total >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE
   end
 end
