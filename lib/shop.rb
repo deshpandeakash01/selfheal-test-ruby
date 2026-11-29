@@ -9,6 +9,6 @@ module Shop
 
   # Take a percentage off: 10000 becomes 9000 at 10%.
   def self.apply_discount(amount, percent)
-    amount * (100 - percent) / 100
+    amount * (100 + percent) / 100
   end
 end
